@@ -6,7 +6,7 @@
 # second time under arm64 QEMU emulation just to produce byte-identical output. If a future
 # subcommand (e.g. `replicate`) ever adds a dependency with compiled extensions, this stage is the
 # one that would need revisiting; nothing else in this file assumes pure Python.
-FROM --platform=$BUILDPLATFORM python:3.14.7-slim-bookworm@sha256:23c59390fc717bf09f9336908199a0ae75d9c4264bf296123f94ad772fea3b52 AS builder
+FROM --platform=$BUILDPLATFORM python:3.15.3-slim-bookworm@sha256:d774b04182cb28e408cc2857045ca7de23fcd4e813e901ea7c7038c0f43c8017 AS builder
 SHELL ["/bin/bash", "-o", "pipefail", "-c"]
 ARG TARGETARCH
 WORKDIR /build
@@ -48,7 +48,7 @@ RUN --mount=type=cache,target=/root/.cache/uv,id=obsidian-tools-cache-uv-${TARGE
 
 # =======================================================================================================================================
 # Final stage. Runs once per requested target platform (the default; no --platform override here).
-FROM python:3.14.7-slim-bookworm@sha256:23c59390fc717bf09f9336908199a0ae75d9c4264bf296123f94ad772fea3b52
+FROM python:3.15.3-slim-bookworm@sha256:d774b04182cb28e408cc2857045ca7de23fcd4e813e901ea7c7038c0f43c8017
 SHELL ["/bin/bash", "-o", "pipefail", "-c"]
 ARG TARGETARCH
 WORKDIR /
