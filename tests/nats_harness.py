@@ -29,7 +29,7 @@ from contextlib import contextmanager
 import pytest
 
 # renovate: datasource=docker depName=nats versioning=docker
-NATS_TAG = "2.14-alpine"
+NATS_TAG = "2.15-alpine"
 IMAGE = f"nats:{NATS_TAG}"
 HOST = os.environ.get("OBSIDIAN_TOOLS_TEST_NATS_HOST", "127.0.0.1")
 
